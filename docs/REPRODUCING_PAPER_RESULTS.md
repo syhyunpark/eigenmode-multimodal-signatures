@@ -79,7 +79,7 @@ python3 -m scripts.outercv_pca_rankselect_1se \
   --outdir results/pca_rankselect_1se_age_LPS
 ```
 
-### GEMF
+### GEMF (Geometric Eigenmode Multiview Factorization)
 
 ```bash
 python3 -m scripts.outercv_gemf_rankselect_1se \
@@ -118,6 +118,27 @@ python3 -m scripts.make_partB_rankselect_table \
   --rank_csv results/combined_selected_rank_summary.csv \
   --out_tex results/tables_main/table_partB_rank_selection.tex
 ```
+
+
+
+### Age prediction within younger and older adults (Supplementary Table S4)
+
+After running both rank-selection analyses above, we can use the saved held-out
+predictions to evaluate age prediction in the full cohort and separately
+in age subgroups (younger and older adults).
+
+```bash
+python3 -m scripts.summarize_age_groups \
+  --results results \
+  --outdir results/age_groups
+```
+
+The script uses the original predictions without refitting the models.
+It saves the following summaries in `results/age_groups/`:
+
+- `age_25fold_summary.csv`: mean and standard deviation of Pearson correlation
+  and RMSE across the 25 outer test folds (Supplementary Table S4).
+
 
 ## 4. Cortical maps and factor profiles: Figure 2
 
